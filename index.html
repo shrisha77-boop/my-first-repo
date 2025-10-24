@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shrisha — Personal Website</title>
+  <meta name="description" content="Shrisha — portfolio, projects and contact." />
+
+  <!-- Fonts (system-safe fallback included) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#071029; /* deep navy */
+      --card:#0b2440;
+      --accent:#00d4ff; /* bright cyan */
+      --accent-2:#ff6b6b; /* coral */
+      --glass: rgba(255,255,255,0.06);
+      --muted: rgba(255,255,255,0.65);
+      --radius:14px;
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 700px at 10% 10%, rgba(0,212,255,0.06), transparent),
+                  linear-gradient(180deg,#071029 0%, #041426 100%);
+      color:#eaf6ff; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+    }
+
+    .wrap{max-width:1100px;margin:0 auto}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+    }
+    .brand{
+      display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;font-weight:800;color:#041426;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,0.5);
+    }
+    nav{display:flex;gap:14px}
+    a.btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600}
+    a.btn:hover{border-color:rgba(255,255,255,0.12);color:white}
+
+    .hero{
+      display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;margin-bottom:30px;
+    }
+    .intro{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:26px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+    .eyebrow{color:var(--accent);font-weight:700;letter-spacing:0.08em;font-size:12px}
+    h1{margin:10px 0 8px;font-size:34px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .cta{display:flex;gap:12px}
+    .primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:12px 16px;border-radius:10px;color:#041426;font-weight:700;text-decoration:none}
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px 14px;border-radius:10px;color:var(--muted);text-decoration:none}
+
+    .card-right{
+      background:var(--card);padding:18px;border-radius:14px;min-height:220px;box-shadow:inset 0 1px rgba(255,255,255,0.02);
+    }
+
+    .avatar{
+      width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,#6ef1ff 0%, #a0ffad 100%);display:flex;align-items:center;justify-content:center;font-weight:800;color:#042a32;font-size:28px;margin-bottom:12px
+    }
+    .meta{display:flex;flex-direction:column;gap:6px}
+    .meta small{color:var(--muted)}
+
+    /* skills */
+    .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .skill{background:var(--glass);padding:8px 10px;border-radius:10px;font-weight:600;color:var(--muted);font-size:13px}
+
+    /* sections */
+    section{margin-bottom:26px}
+    h2{font-size:18px;margin:6px 0 12px}
+
+    .grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:14px
+    }
+    .project{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .thumb{height:120px;border-radius:8px;background:linear-gradient(135deg, rgba(0,212,255,0.12), rgba(255,107,107,0.08));display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+    .proj-title{margin:10px 0 6px;font-weight:700}
+    .proj-desc{color:var(--muted);font-size:14px}
+
+    /* contact */
+    .contact-form{background:var(--card);padding:18px;border-radius:12px}
+    label{display:block;font-size:13px;margin:8px 0 6px;color:var(--muted)}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button[type=submit]{margin-top:10px;padding:12px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041426;font-weight:700}
+
+    footer{margin-top:30px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px}
+
+    /* responsive */
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+    @media (max-width:560px){
+      .grid{grid-template-columns:1fr}
+      .avatar{width:64px;height:64px;font-size:22px}
+      h1{font-size:26px}
+    }
+
+    /* small interactive touches */
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);font-weight:700}
+
+    .glow{position:relative}
+    .glow:after{content:'';position:absolute;inset:-2px;border-radius:inherit;filter:blur(14px);opacity:0.14;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:-1}
+
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">S</div>
+        <div>
+          <div style="font-weight:800">Shrisha</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Designer • Creator • Player</div>
+        </div>
+      </a>
+
+      <nav>
+        <a class="btn" href="#about">About</a>
+        <a class="btn" href="#works">Works</a>
+        <a class="btn" href="#contact">Contact</a>
+        <a class="primary" href="#contact">Hire Me</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <div class="eyebrow">Hi — I’m Shrisha</div>
+          <h1>I make playful, strategic games &amp; simple interfaces that people love.</h1>
+          <p class="lead">I design fun experiences — physical and digital — with a focus on replayability and clarity. I love board/card mechanics, polished visuals, and surprising moments that spark laughter.</p>
+
+          <div class="cta">
+            <a class="primary" href="#works">See my projects</a>
+            <a class="secondary" href="#contact">Download CV</a>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="chip">Fast • Strategic • Replayable</div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+            <div style="display:flex;gap:8px;align-items:center">
+              <div style="font-size:12px;color:var(--muted)">Location</div>
+              <div style="font-weight:700">India</div>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,0.03);height:24px;margin:0 10px"></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <div style="font-size:12px;color:var(--muted)">Availability</div>
+              <div style="font-weight:700">Open to work</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card-right">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="avatar">SH</div>
+            <div class="meta">
+              <div style="font-weight:800">Shrisha</div>
+              <small>Game Designer &amp; Product Creator</small>
+            </div>
+          </div>
+
+          <div class="skills">
+            <div class="skill">Game Design</div>
+            <div class="skill">Prototyping</div>
+            <div class="skill">Illustration</div>
+            <div class="skill">UX / UI</div>
+            <div class="skill">Paper Engineering</div>
+          </div>
+
+          <div style="margin-top:16px;font-size:13px;color:var(--muted)">
+            Quick bio: I craft physical card &amp; board games with clean rules, short playtime, and surprising power-play moments. I also design interfaces and packaging.
+          </div>
+        </aside>
+      </section>
+
+      <section id="works">
+        <h2>Selected Projects</h2>
+        <div class="grid">
+          <div class="project">
+            <div class="thumb">UNO CITY — Board Remix</div>
+            <div class="proj-title">UNO City — Remix</div>
+            <div class="proj-desc">A board + Uno hybrid where players race through city districts and trigger power zones.</div>
+          </div>
+
+          <div class="project">
+            <div class="thumb">FAST RACE</div>
+            <div class="proj-title">Fast Race</div>
+            <div class="proj-desc">A 10-minute card drafting game focused on timing and combos.</div>
+          </div>
+
+          <div class="project">
+            <div class="thumb">PORTFOLIO</div>
+            <div class="proj-title">Creative Packaging</div>
+            <div class="proj-desc">Eco-friendly, elegant packaging for tabletop games with premium unboxing.</div>
+          </div>
+
+          <div class="project">
+            <div class="thumb">POWER CARDS</div>
+            <div class="proj-title">Power Deck</div>
+            <div class="proj-desc">A deck of cards that add strategic twists to classic card play.</div>
+          </div>
+
+          <div class="project">
+            <div class="thumb">PROTOTYPE</div>
+            <div class="proj-title">Rapid Prototyping Kit</div>
+            <div class="proj-desc">Tools and templates for testing rule ideas in under an hour.</div>
+          </div>
+
+          <div class="project">
+            <div class="thumb">BRANDING</div>
+            <div class="proj-title">Brand &amp; Editorial</div>
+            <div class="proj-desc">Minimal, editorial-style visual systems for game brands.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <p style="color:var(--muted)">I believe good games are readable: simple rules, deep decisions. I design for short sessions, high tension, and social moments. My work spans physical prototyping, illustration, rule writing, and packaging design.
+            </p>
+
+            <ul style="color:var(--muted);margin-top:10px">
+              <li>Experience with print prototyping and small-run production</li>
+              <li>Illustration and surface design for cards and boards</li>
+              <li>Rulebook writing with kid-friendly language</li>
+            </ul>
+          </div>
+
+          <div style="width:320px">
+            <div style="background:linear-gradient(135deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px">
+              <div style="font-weight:800">Quick Facts</div>
+              <div style="margin-top:8px;color:var(--muted)">
+                <div>Favorite mechanic: Hand management &amp; bluffing</div>
+                <div>Plays per year: 100+</div>
+                <div>Preferred material: Recycled cardboard</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start">
+
+          <form class="contact-form" onsubmit="handleSubmit(event)">
+            <label for="name">Your name</label>
+            <input id="name" name="name" required placeholder="Alex" />
+
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required placeholder="alex@example.com" />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Hi, I love your work..." required></textarea>
+
+            <button type="submit">Send message</button>
+            <div id="formFeedback" style="margin-top:10px;color:var(--muted)"></div>
+          </form>
+
+          <div>
+            <div style="background:var(--card);padding:14px;border-radius:12px">
+              <div style="font-weight:800">Say hello</div>
+              <div style="color:var(--muted);margin-top:8px">Email: <a href="mailto:shrisha@example.com" style="color:var(--accent)">shrisha@example.com</a></div>
+              <div style="color:var(--muted);margin-top:6px">Instagram: <span style="color:var(--muted)">@shrisha.creates</span></div>
+              <div style="color:var(--muted);margin-top:6px">Open to freelance &amp; collabs.</div>
+
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <a class="btn" href="#">Download Resume</a>
+                <a class="btn" href="#works">View Portfolio PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Shrisha — All rights reserved</div>
+      <div>Made with ♥ — Minimal portfolio template</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // small interactivity — all client-side (no server required)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = e.target.name.value.trim();
+      const email = e.target.email.value.trim();
+      const message = e.target.message.value.trim();
+      const fb = document.getElementById('formFeedback');
+
+      // simple front-end validation
+      if(!name || !email || !message){ fb.textContent = 'Please fill all fields.'; return; }
+
+      // fake send — show success message
+      fb.style.color = 'var(--accent)';
+      fb.textContent = `Thanks ${name}! This demo site doesn't send messages, but you can copy the email: shrisha@example.com`;
+
+      e.target.reset();
+    }
+
+    // optional small animation: floating hero background (subtle)
+    // (keeps layout lively but minimal)
+    let hue = 190;
+    setInterval(()=>{
+      hue += 0.2; document.documentElement.style.setProperty('--accent', `hsl(${hue} 100% 60%)`);
+    },90);
+  </script>
+</body>
+</html>
